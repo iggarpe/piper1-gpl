@@ -14,20 +14,20 @@ class EspeakPhonemizer:
 
     def __init__(self, espeak_data_dir: Union[str, Path] = ESPEAK_DATA_DIR) -> None:
         """Initialize phonemizer."""
-        from . import espeakbridge  # avoid circular import
+        from . import espeak_ffi  # pure-Python FFI, no compiled module
 
-        espeakbridge.initialize(str(espeak_data_dir))
+        espeak_ffi.initialize(str(espeak_data_dir))
 
     def phonemize(self, voice: str, text: str) -> list[list[str]]:
         """Text to phonemes grouped by sentence."""
-        from . import espeakbridge  # avoid circular import
+        from . import espeak_ffi  # pure-Python FFI, no compiled module
 
-        espeakbridge.set_voice(voice)
+        espeak_ffi.set_voice(voice)
 
         all_phonemes: list[list[str]] = []
         sentence_phonemes: list[str] = []
 
-        clause_phonemes = espeakbridge.get_phonemes(text)
+        clause_phonemes = espeak_ffi.get_phonemes(text)
         for phonemes_str, terminator_str, end_of_sentence in clause_phonemes:
             # Filter out (lang) switch (flags).
             # These surround words from languages other than the current voice.

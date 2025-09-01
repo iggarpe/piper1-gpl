@@ -3,10 +3,10 @@
 import itertools
 from pathlib import Path
 
-from skbuild import setup
+from setuptools import setup
 
 MODULE_DIR = Path(__file__).parent / "src" / "piper"
-PIPER_DATA_FILES = ["py.typed", "espeakbridge.pyi"]
+PIPER_DATA_FILES = ["py.typed"]
 ESPEAK_NG_DATA_DIR = MODULE_DIR / "espeak-ng-data"
 ESPEAK_NG_DATA_FILES = [
     f.relative_to(MODULE_DIR) for f in ESPEAK_NG_DATA_DIR.rglob("*") if f.is_file()
@@ -65,9 +65,6 @@ setup(
             "pylint==3.2.7",
             "pytest==8.3.4",
             "build==1.2.2",
-            "scikit-build<1",
-            "cmake>=3.18,<4",
-            "ninja>=1,<2",
         ],
         "http": [
             "flask>=3,<4",
@@ -87,7 +84,6 @@ setup(
             )
         ],
     },
-    cmake_install_dir="src/piper",
     entry_points={
         "console_scripts": [
             "piper = piper.__main__:main",
